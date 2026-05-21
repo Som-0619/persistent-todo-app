@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Entry point for the persistent todo mini-app."""
+"""Start the persistent todo app in your web browser."""
 
-from todo_app.cli import main
+from todo_app.web import run_server
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    run_server()

@@ -7,33 +7,36 @@
 **Exact command** (from repo root):
 
 ```bash
-python3 main.py --help
+python3 main.py
 ```
+
+**Open in browser:** http://127.0.0.1:8000/
 
 **Fresh-machine smoke test:**
 
 ```bash
 cd "/path/to/Persistent mini app"
-python3 main.py add "First task" -p high
-python3 main.py list
-# Close terminal / exit — then reopen and run:
-python3 main.py list
+python3 main.py
 ```
 
-You should still see `First task`. Data is stored in `data/todos.db` (created automatically on first use).
+1. Open http://127.0.0.1:8000/ and add a todo in the form.
+2. Stop the server with `Ctrl+C`.
+3. Run `python3 main.py` again and refresh the page.
+
+You should still see your todo. Data is stored in `data/todos.db` (created automatically on first use).
 
 ---
 
 ## 2. Stack choice
 
-**Chosen:** Python 3 CLI + SQLite (stdlib `sqlite3` + `argparse`).
+**Chosen:** Python 3 **web UI** (stdlib `http.server`) + SQLite (`sqlite3`).
 
 **Why this fits the task**
 
-- **Persistence is first-class:** SQLite is a real embedded database, not a hand-rolled JSON file that can corrupt on crash mid-write.
-- **Zero install friction:** Reviewers only need `python3`, which is already on most developer machines.
-- **CRUD maps cleanly:** One process, clear commands, easy to script in a terminal session for your “create → quit → restart” test.
-- **Scope control:** A full web stack (React + API + hosted DB) would take longer to run and review for the same CRUD proof.
+- **Persistence is first-class:** SQLite survives server restarts; the browser is just the view layer.
+- **Zero install friction:** Reviewers run `python3 main.py` and use a browser — no Node, no `pip install`.
+- **CRUD in one place:** Forms for create/update/delete; list page for read + search/filter.
+- **Scope control:** A separate React SPA + REST API + hosted DB would be heavier to run on a fresh machine for the same demo.
 
 **Worse choice:** Plain **JSON file** as the only store.
 
@@ -87,9 +90,4 @@ You should still see `First task`. Data is stored in `data/todos.db` (created au
 
 **Why it’s meaningful:** A todo app you actually use accumulates finished and stale items. Plain CRUD forces you to scroll everything or remember ids. Filtering pending high-priority items and searching “milk” in title/description is daily workflow, not demo fluff.
 
-**Example:**
-
-```bash
-python3 main.py list --status pending --priority high --sort priority
-python3 main.py list -q "release"
-```
+**Example:** On the home page, set status to `pending`, priority to `high`, sort to `priority`, or search for `release`, then click **Apply**.
